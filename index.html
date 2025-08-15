@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Burraco Buddy</title>
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/logo.svg" class="logo" alt="">
+        <span>Burraco Buddy</span>
+      </div>
+      <nav class="tabs" aria-label="Sezioni">
+        <button class="tab active" data-tab="match">🃏 Partita</button>
+        <button class="tab" data-tab="history">📜 Storico</button>
+        <button class="tab" data-tab="stats">📊 Statistiche</button>
+        <button class="tab" data-tab="rules">📖 Regole</button>
+        <button class="tab" data-tab="settings">⚙️ Impostazioni</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <!-- PARTITA -->
+      <section id="match" class="panel active">
+        <div class="card">
+          <h2>Nuova partita</h2>
+          <div class="grid3">
+            <div>
+              <label>Modalità</label>
+              <select id="mode">
+                <option value="2p">2 giocatori</option>
+                <option value="4p" selected>4 giocatori (2 coppie)</option>
+              </select>
+            </div>
+            <div>
+              <label>Target punti</label>
+              <input id="target" type="number" value="2000" min="500" step="100">
+            </div>
+            <div>
+              <label>Nome partita</label>
+              <input id="matchName" placeholder="Burraco di stasera">
+            </div>
+          </div>
+
+          <div id="players4" class="grid4 mt">
+            <div><label>Team A — Gioc. 1</label><input id="A1" placeholder="Es. Angelo"></div>
+            <div><label>Team A — Gioc. 2</label><input id="A2" placeholder="Es. Lena"></div>
+            <div><label>Team B — Gioc. 1</label><input id="B1" placeholder="Es. Ospite 1"></div>
+            <div><label>Team B — Gioc. 2</label><input id="B2" placeholder="Es. Ospite 2"></div>
+          </div>
+
+          <div id="players2" class="grid2 mt hidden">
+            <div><label>Giocatore A</label><input id="A" placeholder="Es. Angelo"></div>
+            <div><label>Giocatore B</label><input id="B" placeholder="Es. Ospite"></div>
+          </div>
+
+          <button id="startMatch" class="primary mt">Avvia partita</button>
+        </div>
+
+        <div id="live" class="card hidden">
+          <div class="live-header">
+            <div class="team">
+              <h3 id="nameA">A</h3>
+              <div class="score-wrap">
+                <div id="scoreA" class="score">0</div>
+                <div class="bar"><div id="barA" class="fill"></div></div>
+              </div>
+            </div>
+            <div class="team">
+              <h3 id="nameB">B</h3>
+              <div class="score-wrap">
+                <div id="scoreB" class="score">0</div>
+                <div class="bar"><div id="barB" class="fill"></div></div>
+              </div>
+            </div>
+            <div class="meta">
+              <span id="roundsMeta">0 mani</span> · Target <strong id="targetMeta">2000</strong>
+            </div>
+          </div>
+
+          <div class="card sub">
+            <h4>Inserisci punti della mano</h4>
+            <div class="grid3">
+              <div><label>Punti A</label><input id="handA" type="number" placeholder="Es. 100"></div>
+              <div><label>Punti B</label><input id="handB" type="number" placeholder="Es. 70"></div>
+              <div><label>&nbsp;</label><button id="addHand" class="primary">Aggiungi mano</button></div>
+            </div>
+          </div>
+
+          <div class="card sub">
+            <h4>Mani giocate</h4>
+            <ul id="roundsList" class="list"></ul>
+          </div>
+
+          <div class="actions">
+            <button id="reset" class="ghost">Reset partita</button>
+            <div>
+              <button id="undo" class="ghost">Annulla ultima mano</button>
+              <button id="finish" class="danger">Termina partita</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORICO -->
+      <section id="history" class="panel">
+        <div class="card">
+          <h2>Storico partite</h2>
+          <ul id="historyList" class="list"></ul>
+          <div class="row mt">
+            <button id="exportData" class="ghost">Esporta JSON</button>
+            <button id="clearHistory" class="danger">Svuota storico</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATISTICHE -->
+      <section id="stats" class="panel">
+        <div class="card">
+          <h2>Statistiche</h2>
+          <ul id="statsList" class="list"></ul>
+        </div>
+      </section>
+
+      <!-- REGOLE -->
+      <section id="rules" class="panel">
+        <div class="card">
+          <h2>Regole (FAQ offline)</h2>
+          <input id="searchRule" placeholder="Cerca: pozzetto, chiusura, punteggi...">
+          <ul id="rulesList" class="list mt"></ul>
+        </div>
+      </section>
+
+      <!-- IMPOSTAZIONI -->
+      <section id="settings" class="panel">
+        <div class="card">
+          <h2>Impostazioni</h2>
+          <div class="grid2">
+            <div>
+              <label>Target di default</label>
+              <input id="defaultTarget" type="number" value="2000" min="500" step="100">
+            </div>
+            <div>
+              <label>Tema</label>
+              <div class="row">
+                <button id="themeAuto" class="ghost">Auto</button>
+                <button id="themeLight" class="ghost">Chiaro</button>
+                <button id="themeDark" class="ghost">Scuro</button>
+              </div>
+            </div>
+          </div>
+          <p class="muted small mt">La PWA funziona offline e puoi aggiungerla alla Home su iPhone.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
